@@ -21,13 +21,13 @@ test("Beide Sprachen haben dieselben Schlüssel und Platzhalter", () => {
   }
 });
 
-test("Jeder benutzte Text ist vorhanden, die Kurzbeschreibung passt in den Store", () => {
+test("Jeder benutzte Text ist vorhanden, Titel und Kurzbeschreibung passen in den Store", () => {
   const used = new Set();
   for (const file of ["setup.html", "popup.html", "setup.js", "popup.js", "background.js", "manifest.json", "i18n.js"])
     for (const [, a, b, c] of read(file).matchAll(/data-i18n(?:-label)?="(\w+)"|message\("(\w+)"|__MSG_(\w+)__/g)) used.add(a ?? b ?? c);
   assert.ok(used.size > 20);
   for (const key of used) assert.ok(de[key], key);
-  for (const texts of [de, en]) assert.ok(texts.description.message.length <= 132);
+  for (const texts of [de, en]) assert.ok(texts.description.message.length <= 132 && texts.storeTitle.message.length <= 75);
 });
 
 for (const [language, texts] of [["de", de], ["en", en], ["fr", en]])
@@ -35,6 +35,11 @@ for (const [language, texts] of [["de", de], ["en", en], ["fr", en]])
     const chrome = await startChrome(["-AppleLanguages", `(${language})`]);
     try {
       const { id } = await chrome.send("Extensions.loadUnpacked", { path: EXTENSION });
+      const info = await chrome.open(`chrome-extension://${id}/popup.html`);
+      for (let i = 0; i < 100 && !(await info.eval("Boolean(globalThis.chrome?.runtime?.getManifest)").catch(() => false)); i++)
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      const { name, short_name } = await info.eval("chrome.runtime.getManifest()");
+      assert.deepEqual([name, short_name], [texts.storeTitle.message, "Chamalias"]);
       for (const [file, title] of [["setup.html", "setupTitle"], ["popup.html", "setupTitle"]]) {
         const page = await chrome.open(`chrome-extension://${id}/${file}`);
         for (let i = 0; i < 100 && !(await page.eval("Boolean(document.documentElement.lang)").catch(() => false)); i++)

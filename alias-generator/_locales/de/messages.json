@@ -1,6 +1,7 @@
 {
   "language": { "message": "de" },
   "name": { "message": "Chamalias" },
+  "storeTitle": { "message": "Chamalias: E-Mail-Alias-Generator für deine Domain" },
   "description": { "message": "Ein Klick kopiert einen neuen Alias für die aktuelle Website in die Zwischenablage." },
 
   "domainLabel": { "message": "Deine Domain" },
