@@ -20,6 +20,7 @@
   "pinSaved": { "message": "Domain gespeichert" },
   "pinTitle": { "message": "Fast fertig" },
   "pinText": { "message": "Pinne Chamalias noch an: erst auf das Puzzleteil klicken, dann auf die Nadel." },
+  "back": { "message": "Zurück" },
   "pinSkip": { "message": "Überspringen" },
 
   "readyTitle": { "message": "Ab jetzt reicht ein Klick" },

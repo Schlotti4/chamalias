@@ -100,7 +100,10 @@
           </div>
           <div class="pin-x pointer"><div class="pin-y"><div class="pin-click"><svg class="i30"><use href="#pointer"/></svg></div></div></div>
       </div>
-      <button id="skip" type="button" class="button text" data-i18n="pinSkip"></button>
+      <div class="actions">
+        <button type="button" class="button text back" data-i18n="back"></button>
+        <button id="skip" type="button" class="button text" data-i18n="pinSkip"></button>
+      </div>
     </section>
 
     <section id="step-ready" hidden>
@@ -112,7 +115,10 @@
         <h1 data-i18n="readyTitle" tabindex="-1"></h1>
         <p data-i18n="readyText"></p>
       </div>
-      <button id="finish" type="button" class="button large" data-i18n="readyButton"></button>
+      <div class="actions">
+        <button type="button" class="button text large back" data-i18n="back"></button>
+        <button id="finish" type="button" class="button large" data-i18n="readyButton"></button>
+      </div>
     </section>
   </main>
 </body>

@@ -9,6 +9,7 @@ section { display: flex; flex-direction: column; align-items: center; gap: 28px;
 @media (min-width: 940px) { .intro { margin: 0 -130px; } }
 h1 { font-size: 44px; line-height: 52px; letter-spacing: -.01em; }
 .intro p { font-size: 18px; line-height: 26px; }
+.actions { display: flex; align-items: center; gap: 8px; }
 .chip { display: flex; align-items: center; gap: 8px; height: 32px; margin-bottom: 4px; padding: 0 14px 0 10px; border-radius: 16px; background: var(--success-container); color: var(--on-success-container); font-weight: 500; }
 
 form { position: relative; display: flex; flex-direction: column; gap: 10px; }

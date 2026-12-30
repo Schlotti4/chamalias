@@ -20,6 +20,7 @@
   "pinSaved": { "message": "Domain saved" },
   "pinTitle": { "message": "Almost done" },
   "pinText": { "message": "Now pin Chamalias: click the puzzle piece, then the pin." },
+  "back": { "message": "Back" },
   "pinSkip": { "message": "Skip" },
 
   "readyTitle": { "message": "From now on, one click is enough" },

@@ -168,6 +168,16 @@ test("Einrichtung: Hilfe und Fehleingabe", async () => {
   assert.equal(await page.eval(`document.getElementById("guide-alias").textContent`), "buchladen-k7m2x@example.de");
 });
 
+test("Einrichtung: Fehler erscheint schon beim Tippen", async () => {
+  const page = await attachTo("setup.html");
+  await type(page, "ä");
+  assert.equal(await visible(page, "error"), false, "nicht mitten im Tippen");
+  await until(() => visible(page, "error"), "Fehler nach der Tipppause");
+  await type(page, "example.de");
+  await wait(1000);
+  assert.equal(await visible(page, "error"), false);
+});
+
 test("Einrichtung: Anpinnen wird erkannt, Verstanden schließt den Tab", async () => {
   const page = await attachTo("setup.html");
   await setPinned(false);
@@ -195,8 +205,20 @@ test("Einrichtung: schon angepinnt entfällt Schritt 2, sonst lässt er sich üb
   await until(() => page.eval(`document.getElementById("domain").value === "example.de"`), "gespeicherte Domain steht im Feld");
   await enter(page);
   await until(() => visible(page, "step-pin"), "Schritt 2");
+  const back = async (step) => {
+    await page.eval(`document.querySelector("#${step} .back").click()`);
+    assert.equal(await visible(page, "step-domain"), true);
+    assert.equal(await visible(page, step), false);
+    assert.equal(await page.eval("document.activeElement.id + document.activeElement.value"), "domainexample.de");
+  };
+  await back("step-pin");
+  await enter(page);
+  await until(() => visible(page, "step-pin"), "wieder Schritt 2");
   await page.eval(`document.getElementById("skip").click()`);
   assert.equal(await visible(page, "step-ready"), true);
+  await back("step-ready");
+  await wait(700);
+  assert.equal(await visible(page, "step-domain"), true, "bleibt nach Zurück stehen");
   await close(page);
   await setPinned(true);
 });
