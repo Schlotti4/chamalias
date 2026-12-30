@@ -1,0 +1,52 @@
+{
+  "language": { "message": "en" },
+  "name": { "message": "Chamalias" },
+  "description": { "message": "One click copies a new email alias for the current website to your clipboard." },
+
+  "domainLabel": { "message": "Your domain" },
+  "domainPlaceholder": { "message": "your-domain.com" },
+  "exampleSite": { "message": "bookshop" },
+  "save": { "message": "Save" },
+  "invalidDomain": { "message": "Invalid. Example: your-domain.com" },
+
+  "setupTitle": { "message": "Enter your domain" },
+  "setupText": { "message": "Chamalias uses it to create a separate address for every website." },
+  "catchAllNote": { "message": "Requires an active catch-all." },
+  "catchAllLink": { "message": "Learn more" },
+  "catchAllHelp": { "message": "It delivers everything sent to your domain to your inbox. Even to addresses you never created. You can turn it on with your email provider." },
+
+  "pinSaved": { "message": "Domain saved" },
+  "pinTitle": { "message": "Almost done" },
+  "pinText": { "message": "Now pin Chamalias: click the puzzle piece, then the pin." },
+  "pinSkip": { "message": "Skip" },
+
+  "readyTitle": { "message": "From now on, one click is enough" },
+  "readyText": { "message": "Click the icon, paste the address, done." },
+  "readyButton": { "message": "Got it" },
+
+  "copyGuide": { "message": "Click the icon and it briefly shows a green check mark. Then the address is pasted into the email field." },
+  "pinGuide": { "message": "Open the puzzle piece in Chrome and click the pin next to Chamalias to keep the icon visible." },
+  "guideField": { "message": "Email address" },
+  "guideExtensions": { "message": "Extensions" },
+  "guidePaste": { "message": "Ctrl" },
+
+  "popupText": { "message": "Chamalias uses it to create your addresses." },
+  "copied": { "message": "Copied to clipboard" },
+  "copiedText": { "message": "Next time, just click the icon." },
+  "changeTitle": { "message": "Change domain" },
+  "changeText": { "message": "Only applies to new addresses." },
+  "changedTitle": { "message": "Domain changed" },
+  "changedText": {
+    "message": "New addresses end in @$DOMAIN$",
+    "placeholders": { "domain": { "content": "$1" } }
+  },
+
+  "menuInsert": { "message": "Insert alias" },
+  "tooltipSetup": { "message": "Set up Chamalias" },
+  "tooltipReady": { "message": "Copy alias" },
+  "tooltipCopied": {
+    "message": "Copied: $ALIAS$",
+    "placeholders": { "alias": { "content": "$1" } }
+  },
+  "copyFailed": { "message": "Copying failed, please click again" }
+}

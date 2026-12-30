@@ -1,0 +1,10 @@
+# Erlaubnisliste: alles ignorieren, nur Genanntes aufnehmen
+/*
+!/.gitignore
+!/README.md
+!/alias-generator/
+!/tests/
+!/tools/
+
+.DS_Store
+node_modules/

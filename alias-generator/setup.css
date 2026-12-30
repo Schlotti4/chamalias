@@ -1,0 +1,363 @@
+header { position: absolute; top: 0; left: 0; display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 28px; font-size: 18px; font-weight: 500; }
+main { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; min-height: 100vh; padding: 40px 24px; text-align: center; }
+@media (max-width: 900px), (max-height: 700px) { main { padding-top: 88px; } }
+section { display: flex; flex-direction: column; align-items: center; gap: 28px; width: 100%; max-width: 640px; }
+#step-domain { align-items: stretch; gap: 32px; }
+#step-pin, #step-ready { animation: enter .4s cubic-bezier(.27, 1.06, .18, 1); }
+
+.intro { display: flex; flex-direction: column; align-items: center; gap: 8px; align-self: stretch; }
+@media (min-width: 940px) { .intro { margin: 0 -130px; } }
+h1 { font-size: 44px; line-height: 52px; letter-spacing: -.01em; }
+.intro p { font-size: 18px; line-height: 26px; }
+.chip { display: flex; align-items: center; gap: 8px; height: 32px; margin-bottom: 4px; padding: 0 14px 0 10px; border-radius: 16px; background: var(--success-container); color: var(--on-success-container); font-weight: 500; }
+
+form { display: flex; flex-direction: column; gap: 10px; }
+.below { position: relative; display: flex; justify-content: center; }
+.help {
+  position: absolute;
+  z-index: 6;
+  top: 32px;
+  left: 50%;
+  width: 320px;
+  margin-left: -160px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .24), 0 6px 20px 2px rgba(0, 0, 0, .14);
+  color: var(--text-soft);
+  text-align: left;
+  animation: open .3s cubic-bezier(.05, .7, .1, 1);
+}
+@keyframes open { from { transform: scale(.9) translateY(-8px); opacity: 0; } }
+
+.i18 { width: 18px; height: 18px; }
+.i20 { width: 20px; height: 20px; }
+.i24 { width: 24px; height: 24px; }
+.i28 { width: 28px; height: 28px; }
+.i30 { width: 30px; height: 30px; overflow: visible; }
+
+/* ---------- Animierte Anleitungen: ein vereinfachtes Chrome-Fenster ---------- */
+.guide {
+  --page: color-mix(in srgb, var(--primary-container) 34%, var(--surface));
+  --top: color-mix(in srgb, var(--primary-container) 72%, var(--surface));
+  --shape: color-mix(in srgb, var(--primary-container) 82%, var(--surface));
+  --address: color-mix(in srgb, var(--primary-container) 78%, var(--surface));
+  --avatar: color-mix(in srgb, var(--primary) 32%, var(--primary-container));
+  --icon: color-mix(in srgb, var(--on-primary-container) 62%, var(--primary-container));
+  --field-line: var(--shape);
+  --card: var(--surface);
+  --done: #188038;
+  --row: var(--surface-low);
+  --blank: var(--surface-high);
+  position: relative;
+  overflow: hidden;
+  width: 640px;
+  max-width: 100%;
+  height: 360px;
+  border-radius: 28px;
+  background: var(--primary-container);
+  text-align: left;
+  font-size: 16px;
+  line-height: 24px;
+}
+@media (prefers-color-scheme: dark) {
+  .guide {
+    --page: color-mix(in srgb, var(--primary-container) 9%, var(--surface));
+    --top: color-mix(in srgb, var(--primary-container) 22%, var(--surface));
+    --shape: color-mix(in srgb, var(--primary-container) 34%, var(--surface));
+    --address: color-mix(in srgb, var(--primary-container) 30%, var(--surface));
+    --avatar: color-mix(in srgb, var(--primary) 45%, var(--surface));
+    --icon: color-mix(in srgb, var(--primary) 65%, var(--surface));
+    --field-line: color-mix(in srgb, var(--primary) 34%, var(--surface));
+    --card: color-mix(in srgb, var(--text) 9%, var(--surface));
+    --done: #1e8e3e;
+    --row: color-mix(in srgb, var(--text) 17%, var(--surface));
+    --blank: color-mix(in srgb, var(--text) 22%, var(--surface));
+    background: color-mix(in srgb, var(--primary-container) 34%, var(--surface));
+  }
+}
+.guide > * { position: absolute; }
+.window { left: -40px; right: 48px; top: 40px; bottom: -40px; border-radius: 20px; background: var(--top); }
+.tab { left: 40px; top: 48px; width: 168px; height: 40px; border-radius: 12px 12px 0 0; background: var(--page); }
+.tab-title { left: 60px; top: 60px; width: 96px; height: 8px; border-radius: 4px; background: var(--shape); }
+.page { left: -40px; right: 48px; top: 78px; bottom: -40px; border-radius: 0 0 20px 20px; background: var(--page); }
+.address { left: -40px; right: 220px; top: 90px; height: 36px; border-radius: 18px; background: var(--address); }
+.toolbar-icon { left: 438px; top: 94px; width: 28px; height: 28px; }
+.hover { top: 88px; width: 40px; height: 40px; border-radius: 50%; background: var(--shape); opacity: 0; }
+.icon-puzzle, .icon-more { left: 486px; top: 98px; color: var(--icon); }
+.icon-more { left: 558px; }
+.avatar { left: 522px; top: 96px; width: 24px; height: 24px; border-radius: 50%; background: var(--avatar); }
+.bar { border-radius: 8px; background: var(--shape); }
+.card { background: var(--card); box-shadow: 0 1px 3px rgba(0, 0, 0, .2), 0 6px 20px 2px rgba(0, 0, 0, .14); }
+.pointer { z-index: 9; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .35)); }
+
+/* Anleitung 1: klicken, kopiert, einfügen */
+.copy-hover { left: 432px; }
+.copy-logo { opacity: 0; }
+.copy-done { position: absolute; inset: 0; color: var(--done); }
+.field { left: 120px; top: 204px; width: 376px; height: 56px; overflow: hidden; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--field-line); }
+.field > div { position: absolute; }
+.copy-empty { left: 16px; top: 16px; color: var(--text-soft); opacity: 0; }
+.copy-text { left: 16px; top: 16px; max-width: calc(100% - 32px); }
+#guide-alias { position: relative; display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.copy-flash { position: absolute; inset: 1px -3px; border-radius: 4px; background: color-mix(in srgb, var(--primary) 26%, var(--surface)); opacity: 0; }
+.copy-focus { inset: 0; border-radius: 12px; box-shadow: inset 0 0 0 2px var(--primary); }
+.send { left: 120px; top: 280px; width: 128px; height: 44px; overflow: hidden; border-radius: 22px; background: var(--shape); }
+.copy-send { position: absolute; inset: 0; background: var(--primary); }
+.send-text { position: absolute; left: 36px; top: 18px; width: 56px; height: 8px; border-radius: 4px; background: var(--page); }
+.copy-keys { right: 144px; top: 156px; display: flex; gap: 6px; opacity: 0; }
+kbd { display: grid; place-items: center; min-width: 36px; height: 36px; padding: 0 8px; border-radius: 10px; font: inherit; font-weight: 500; }
+.copy-x { left: 525px; top: 308px; }
+.copy-click, .pin-click { transform-origin: 5px 3px; }
+
+/* Anleitung 2: Puzzleteil öffnen, Nadel anklicken */
+.pin-ring { left: 432px; top: 88px; width: 40px; height: 40px; border-radius: 50%; background: var(--primary); opacity: 0; }
+.pin-hover { left: 476px; }
+.pin-menu { left: 264px; top: 134px; width: 316px; padding: 8px; border-radius: 16px; opacity: 0; transform-origin: 86% 0; }
+.menu-title { display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 12px; font-weight: 500; }
+.menu-title svg, .menu-row > .i20, .pin-state { color: var(--text-soft); }
+.menu-row { position: relative; display: flex; align-items: center; gap: 14px; height: 48px; padding: 0 12px; font-size: 15px; }
+.menu-row > * { position: relative; }
+.menu-row > span { flex: 1; }
+.menu-row .bar, .square { background: var(--blank); }
+.square { width: 24px; height: 24px; border-radius: 7px; }
+.pin-row { position: absolute; inset: 0; border-radius: 12px; background: var(--row); opacity: 0; }
+.pin-done { position: absolute; inset: 0; background: var(--row); color: var(--primary); }
+.pin-x { left: 185px; top: 284px; }
+
+/* Schmale Fenster: Anleitung und Eingabefeld werden kleiner statt abgeschnitten */
+@media (max-width: 690px) {
+  .guide { align-self: center; zoom: .7; }
+  .domain-field { padding-left: 20px; font-size: 16px; }
+}
+
+/* ---------- Zeitleisten der Anleitungen, Schleifen von 8 und 7,2 Sekunden ---------- */
+.copy-x { animation: copy-x 8s linear infinite; }
+.copy-y { animation: copy-y 8s linear infinite; }
+.copy-click { animation: copy-click 8s linear infinite; }
+.copy-icon { animation: copy-icon 8s linear infinite; }
+.copy-hover { animation: copy-hover 8s linear infinite; }
+.copy-done { animation: copy-done 8s linear infinite; }
+.copy-logo { animation: copy-logo 8s linear infinite; }
+.copy-text { animation: copy-text 8s linear infinite; }
+.copy-flash { animation: copy-flash 8s linear infinite; }
+.copy-empty { animation: copy-empty 8s linear infinite; }
+.copy-focus { animation: copy-focus 8s linear infinite; }
+.copy-send { animation: copy-send 8s linear infinite; }
+.copy-keys { animation: copy-keys 8s linear infinite; }
+.pin-x { animation: pin-x 7.2s linear infinite; }
+.pin-y { animation: pin-y 7.2s linear infinite; }
+.pin-click { animation: pin-click 7.2s linear infinite; }
+.pin-hover { animation: pin-hover 7.2s linear infinite; }
+.pin-menu { animation: pin-menu 7.2s linear infinite; }
+.pin-row { animation: pin-row 7.2s linear infinite; }
+.pin-done { animation: pin-done 7.2s linear infinite; }
+.pin-address { animation: pin-address 7.2s linear infinite; }
+.pin-new { animation: pin-new 7.2s linear infinite; }
+.pin-ring { animation: pin-ring 7.2s linear infinite; }
+@keyframes copy-x {
+  0% { transform: translateX(0); }
+  6.25% { transform: translateX(0); animation-timing-function: cubic-bezier(.5,0,.15,1); }
+  16.25% { transform: translateX(-68px); }
+  41.25% { transform: translateX(-68px); animation-timing-function: cubic-bezier(.5,0,.15,1); }
+  50.63% { transform: translateX(-106px); }
+  68.75% { transform: translateX(-106px); animation-timing-function: cubic-bezier(.5,0,.15,1); }
+  78.13% { transform: translateX(0); }
+  100% { transform: translateX(0); }
+}
+@keyframes copy-y {
+  0% { transform: translateY(0); }
+  6.25% { transform: translateY(0); animation-timing-function: cubic-bezier(.35,0,.25,1); }
+  16.25% { transform: translateY(-195px); }
+  41.25% { transform: translateY(-195px); animation-timing-function: cubic-bezier(.35,0,.25,1); }
+  50.63% { transform: translateY(-72px); }
+  68.75% { transform: translateY(-72px); animation-timing-function: cubic-bezier(.35,0,.25,1); }
+  78.13% { transform: translateY(0); }
+  100% { transform: translateY(0); }
+}
+@keyframes copy-click {
+  0% { transform: scale(1); }
+  18.13% { transform: scale(1); animation-timing-function: cubic-bezier(.34,.8,.34,1); }
+  19.25% { transform: scale(0.86); animation-timing-function: cubic-bezier(.42,1.67,.21,.9); }
+  23% { transform: scale(1); }
+  51.5% { transform: scale(1); animation-timing-function: cubic-bezier(.34,.8,.34,1); }
+  52.63% { transform: scale(0.86); animation-timing-function: cubic-bezier(.42,1.67,.21,.9); }
+  56.38% { transform: scale(1); }
+  100% { transform: scale(1); }
+}
+@keyframes copy-icon {
+  0% { transform: scale(1); }
+  18.13% { transform: scale(1); animation-timing-function: cubic-bezier(.34,.8,.34,1); }
+  19.25% { transform: scale(0.86); animation-timing-function: cubic-bezier(.42,1.67,.21,.9); }
+  23% { transform: scale(1); }
+  100% { transform: scale(1); }
+}
+@keyframes copy-hover {
+  0% { opacity: 0; }
+  14.5% { opacity: 0; animation-timing-function: cubic-bezier(.34,.8,.34,1); }
+  16.38% { opacity: 1; }
+  41.75% { opacity: 1; animation-timing-function: cubic-bezier(.34,.8,.34,1); }
+  44.25% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes copy-done {
+  0% { opacity: 0; }
+  19.5% { opacity: 0; animation-timing-function: cubic-bezier(.34,.8,.34,1); }
+  21% { opacity: 1; }
+  46.25% { opacity: 1; animation-timing-function: cubic-bezier(.34,.8,.34,1); }
+  48.75% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes copy-logo {
+  0% { opacity: 1; }
+  21% { opacity: 1; }
+  21.13% { opacity: 0; }
+  46.13% { opacity: 0; }
+  46.25% { opacity: 1; }
+  100% { opacity: 1; }
+}
+@keyframes copy-text {
+  0% { opacity: 0; }
+  60.25% { opacity: 0; }
+  60.75% { opacity: 1; }
+  91.88% { opacity: 1; animation-timing-function: cubic-bezier(.34,.8,.34,1); }
+  95% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes copy-flash {
+  0% { opacity: 0; }
+  60.25% { opacity: 0; }
+  60.75% { opacity: 1; }
+  63.5% { opacity: 1; animation-timing-function: cubic-bezier(.34,.8,.34,1); }
+  70.25% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes copy-empty {
+  0% { opacity: 1; }
+  52.25% { opacity: 1; animation-timing-function: cubic-bezier(.34,.8,.34,1); }
+  53.75% { opacity: 0; }
+  94.38% { opacity: 0; animation-timing-function: cubic-bezier(.34,.8,.34,1); }
+  97.5% { opacity: 1; }
+  100% { opacity: 1; }
+}
+@keyframes copy-focus {
+  0% { opacity: 0; }
+  52.25% { opacity: 0; animation-timing-function: cubic-bezier(.34,.8,.34,1); }
+  54.13% { opacity: 1; }
+  91.88% { opacity: 1; animation-timing-function: cubic-bezier(.34,.8,.34,1); }
+  95% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes copy-send {
+  0% { opacity: 0; }
+  62.13% { opacity: 0; animation-timing-function: cubic-bezier(.34,.8,.34,1); }
+  65.88% { opacity: 1; }
+  91.88% { opacity: 1; animation-timing-function: cubic-bezier(.34,.8,.34,1); }
+  95% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes copy-keys {
+  0% { transform: translateY(8px) scale(0.9); opacity: 0; }
+  54.13% { transform: translateY(8px) scale(0.9); opacity: 0; animation-timing-function: cubic-bezier(.42,1.67,.21,.9); }
+  57.38% { transform: translateY(0) scale(1); opacity: 1; }
+  59.13% { transform: translateY(0) scale(1); opacity: 1; animation-timing-function: cubic-bezier(.34,.8,.34,1); }
+  60.25% { transform: translateY(2px) scale(0.94); opacity: 1; animation-timing-function: cubic-bezier(.42,1.67,.21,.9); }
+  63.5% { transform: translateY(0) scale(1); opacity: 1; }
+  68.75% { transform: translateY(0) scale(1); opacity: 1; animation-timing-function: cubic-bezier(.34,.8,.34,1); }
+  71.25% { transform: translateY(0) scale(1); opacity: 0; }
+  100% { transform: translateY(8px) scale(0.9); opacity: 0; }
+}
+@keyframes pin-x {
+  0% { transform: translateX(0); }
+  6.94% { transform: translateX(0); animation-timing-function: cubic-bezier(.5,0,.15,1); }
+  18.75% { transform: translateX(310px); }
+  29.86% { transform: translateX(310px); animation-timing-function: cubic-bezier(.5,0,.15,1); }
+  37.5% { transform: translateX(334px); }
+  55.56% { transform: translateX(334px); animation-timing-function: cubic-bezier(.5,0,.15,1); }
+  66.67% { transform: translateX(0); }
+  100% { transform: translateX(0); }
+}
+@keyframes pin-y {
+  0% { transform: translateY(0); }
+  6.94% { transform: translateY(0); animation-timing-function: cubic-bezier(.35,0,.25,1); }
+  18.75% { transform: translateY(-178px); }
+  29.86% { transform: translateY(-178px); animation-timing-function: cubic-bezier(.35,0,.25,1); }
+  37.5% { transform: translateY(-80px); }
+  55.56% { transform: translateY(-80px); animation-timing-function: cubic-bezier(.35,0,.25,1); }
+  66.67% { transform: translateY(0); }
+  100% { transform: translateY(0); }
+}
+@keyframes pin-click {
+  0% { transform: scale(1); }
+  20.56% { transform: scale(1); animation-timing-function: cubic-bezier(.34,.8,.34,1); }
+  21.81% { transform: scale(0.86); animation-timing-function: cubic-bezier(.42,1.67,.21,.9); }
+  25.97% { transform: scale(1); }
+  40.28% { transform: scale(1); animation-timing-function: cubic-bezier(.34,.8,.34,1); }
+  41.53% { transform: scale(0.86); animation-timing-function: cubic-bezier(.42,1.67,.21,.9); }
+  45.69% { transform: scale(1); }
+  100% { transform: scale(1); }
+}
+@keyframes pin-hover {
+  0% { opacity: 0; }
+  16.94% { opacity: 0; animation-timing-function: cubic-bezier(.34,.8,.34,1); }
+  19.03% { opacity: 1; }
+  57.64% { opacity: 1; animation-timing-function: cubic-bezier(.34,.8,.34,1); }
+  60.42% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes pin-menu {
+  0% { transform: scale(0.8); opacity: 0; }
+  21.94% { transform: scale(0.8); opacity: 0; animation-timing-function: cubic-bezier(.27,1.06,.18,1); }
+  26.81% { transform: scale(1); opacity: 1; }
+  57.64% { transform: scale(1); opacity: 1; animation-timing-function: cubic-bezier(.34,.8,.34,1); }
+  60% { transform: scale(0.96); opacity: 0; }
+  100% { transform: scale(0.8); opacity: 0; }
+}
+@keyframes pin-row {
+  0% { opacity: 0; }
+  34.72% { opacity: 0; animation-timing-function: cubic-bezier(.34,.8,.34,1); }
+  36.81% { opacity: 1; }
+  54.86% { opacity: 1; animation-timing-function: cubic-bezier(.34,.8,.34,1); }
+  57.64% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes pin-done {
+  0% { transform: scale(0.6); opacity: 0; }
+  41.67% { transform: scale(0.6); opacity: 0; animation-timing-function: cubic-bezier(.42,1.67,.21,.9); }
+  46.53% { transform: scale(1); opacity: 1; }
+  95.83% { transform: scale(1); opacity: 1; }
+  97.22% { transform: scale(1); opacity: 0; }
+  100% { transform: scale(0.6); opacity: 0; }
+}
+@keyframes pin-address {
+  0% { right: 176px; }
+  42.36% { right: 176px; animation-timing-function: cubic-bezier(.27,1.06,.18,1); }
+  49.31% { right: 220px; }
+  91.67% { right: 220px; animation-timing-function: cubic-bezier(.27,1.06,.18,1); }
+  97.92% { right: 176px; }
+  100% { right: 176px; }
+}
+@keyframes pin-new {
+  0% { transform: scale(0.3); opacity: 0; }
+  43.75% { transform: scale(0.3); opacity: 0; animation-timing-function: cubic-bezier(.42,1.67,.21,.9); }
+  50% { transform: scale(1); opacity: 1; }
+  90.97% { transform: scale(1); opacity: 1; animation-timing-function: cubic-bezier(.34,.8,.34,1); }
+  93.75% { transform: scale(0.6); opacity: 0; }
+  100% { transform: scale(0.3); opacity: 0; }
+}
+@keyframes pin-ring {
+  0% { transform: scale(0.6); opacity: 0; }
+  62.5% { transform: scale(0.6); opacity: 0; animation-timing-function: cubic-bezier(.34,.8,.34,1); }
+  64.58% { transform: scale(0.8); opacity: 0.5; animation-timing-function: cubic-bezier(.27,1.06,.18,1); }
+  75% { transform: scale(1.5); opacity: 0; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* Ohne Bewegung zeigen beide Anleitungen den entscheidenden Moment */
+@media (prefers-reduced-motion: reduce) {
+  .copy-x { transform: translateX(-68px); }
+  .copy-y { transform: translateY(-195px); }
+  .pin-x { transform: translateX(334px); }
+  .pin-y { transform: translateY(-80px); }
+  .pin-menu, .pin-row { opacity: 1; }
+}

@@ -1,0 +1,135 @@
+/* Gemeinsame Bausteine für Einrichtungsseite und Popup, Farben nach Material 3 wie in Chrome */
+@font-face {
+  font-family: "Google Sans";
+  src: url(fonts/google-sans.woff2) format("woff2");
+  font-weight: 400 500;
+}
+
+:root {
+  color-scheme: light dark;
+  --primary: #0b57d0;
+  --on-primary: #fff;
+  --primary-container: #d3e3fd;
+  --on-primary-container: #041e49;
+  --surface: #fff;
+  --surface-low: #f0f4f9;
+  --surface-high: #e3e8ef;
+  --text: #1f1f1f;
+  --text-soft: #444746;
+  --outline: #747775;
+  --outline-soft: #c4c7c5;
+  --success-container: #c4eed0;
+  --on-success-container: #072711;
+  --error: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary: #a8c7fa;
+    --on-primary: #062e6f;
+    --primary-container: #0842a0;
+    --on-primary-container: #d3e3fd;
+    --surface: #1f1f1f;
+    --surface-low: #131314;
+    --surface-high: #333537;
+    --text: #e3e3e3;
+    --text-soft: #c4c7c5;
+    --outline: #8e918f;
+    --outline-soft: #444746;
+    --success-container: #0f5223;
+    --on-success-container: #c4eed0;
+    --error: #f2b8b5;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body, button, input { font: 400 14px/20px "Google Sans", Roboto, system-ui, sans-serif; }
+body { margin: 0; background: var(--surface); color: var(--text); }
+h1, p { margin: 0; text-wrap: balance; }
+h1 { font-weight: 400; outline: 0; }
+p { color: var(--text-soft); }
+svg { display: block; flex: none; fill: currentColor; }
+.sources { position: absolute; }
+
+.button {
+  position: relative;
+  overflow: hidden;
+  flex: none;
+  height: 40px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-radius .35s cubic-bezier(.42, 1.67, .21, .9);
+}
+.button::after { content: ""; position: absolute; inset: 0; background: currentColor; opacity: 0; transition: opacity .15s; }
+.button:hover::after { opacity: .08; }
+.button:active::after { opacity: .14; }
+.button:active { border-radius: 10px; }
+.button.large { height: 52px; padding: 0 28px; border-radius: 26px; font-size: 16px; }
+.button.large:active { border-radius: 14px; }
+.button.text { padding: 0 12px; background: none; color: var(--primary); }
+.link { padding: 0; border: 0; border-radius: 4px; background: none; color: var(--primary); font-weight: 500; cursor: pointer; }
+.link:hover { text-decoration: underline; text-underline-offset: 3px; }
+button:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+.domain-field {
+  display: flex;
+  align-items: center;
+  height: 72px;
+  padding: 0 10px 0 30px;
+  border-radius: 36px;
+  background: var(--surface-low);
+  box-shadow: inset 0 0 0 1px var(--outline-soft);
+  font-size: 22px;
+  line-height: 28px;
+  cursor: text;
+  transition: box-shadow .2s cubic-bezier(.34, .8, .34, 1), background .2s;
+}
+.domain-field:hover { box-shadow: inset 0 0 0 1px var(--outline); }
+.domain-field:focus-within { box-shadow: inset 0 0 0 2px var(--primary); background: var(--surface); }
+.domain-field.invalid { box-shadow: inset 0 0 0 2px var(--error); }
+.domain-field.small { height: 56px; padding: 0 16px; border-radius: 16px; font-size: 16px; line-height: 24px; }
+.domain-field input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--text);
+  caret-color: var(--primary);
+  font-size: inherit;
+  line-height: inherit;
+}
+.domain-field input::placeholder { color: var(--text-soft); opacity: .78; }
+
+.line { display: flex; align-items: center; gap: 8px; min-height: 24px; color: var(--text-soft); }
+.line.error { color: var(--error); }
+
+/* Haken in der Wellenform, erscheint nach dem Speichern */
+.badge { position: relative; flex: none; width: var(--size); height: var(--size); }
+.badge svg { position: absolute; inset: 0; }
+.seal { fill: var(--primary-container); transform-box: fill-box; transform-origin: center; animation: seal .65s cubic-bezier(.39, 1.29, .35, .98); }
+.tick {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 30;
+  animation: tick .35s .3s cubic-bezier(.27, 1.06, .18, 1) backwards;
+}
+@keyframes seal { from { transform: scale(.4) rotate(-60deg); opacity: 0; } }
+@keyframes tick { from { stroke-dashoffset: 30; } to { stroke-dashoffset: 0; } }
+@keyframes enter { from { transform: translateY(16px); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::after { animation: none !important; transition: none !important; }
+}
