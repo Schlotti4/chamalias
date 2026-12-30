@@ -37,6 +37,8 @@ Benötigt Node.js und Google Chrome auf macOS. Im Hauptordner starten:
 node --test
 ```
 
-## Schriftart
+## Lizenz
 
-Die mitgelieferte Schriftart Google Sans steht unter der SIL Open Font License, siehe [`alias-generator/fonts/OFL.txt`](alias-generator/fonts/OFL.txt).
+Der Code steht unter der [MIT-Lizenz](LICENSE).
+
+Ausgenommen ist die mitgelieferte Schriftart Google Sans. Sie steht unter der SIL Open Font License, siehe [`alias-generator/fonts/OFL.txt`](alias-generator/fonts/OFL.txt).
