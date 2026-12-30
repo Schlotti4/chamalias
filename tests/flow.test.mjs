@@ -154,10 +154,12 @@ test("Einrichtung: Hilfe und Fehleingabe", async () => {
   const page = await attachTo("setup.html");
   await page.eval(`document.getElementById("help-button").click()`);
   assert.equal(await visible(page, "help"), true);
+  assert.equal(await page.eval(`document.getElementById("privacy").innerText`), "Beim Klick liest Chamalias die Adresse der Website. Alles bleibt auf deinem Gerät.");
   await type(page, "keine domain");
   await enter(page);
   assert.equal(await visible(page, "error"), true);
   assert.equal(await visible(page, "note"), false);
+  assert.equal(await visible(page, "privacy"), true, "Datenschutz-Hinweis bleibt auch bei einem Fehler");
   assert.equal(await visible(page, "help"), false);
   assert.equal(await page.eval("document.activeElement.id"), "domain");
   assert.equal(await worker.eval("chrome.storage.local.get().then((all) => Object.keys(all).length)"), 0);

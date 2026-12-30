@@ -16,6 +16,7 @@
   "catchAllLink": { "message": "Learn more" },
   "catchAllHelp": { "message": "It delivers everything sent to your domain to your inbox. Even to addresses you never created. You can turn it on with your email provider." },
 
+  "privacyNote": { "message": "When you click, Chamalias reads the website's address. Everything stays on your device." },
   "pinSaved": { "message": "Domain saved" },
   "pinTitle": { "message": "Almost done" },
   "pinText": { "message": "Now pin Chamalias: click the puzzle piece, then the pin." },

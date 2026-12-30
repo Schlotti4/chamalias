@@ -16,6 +16,7 @@
   "catchAllLink": { "message": "Mehr erfahren" },
   "catchAllHelp": { "message": "Damit landet alles, was an deine Domain geht, in deinem Postfach. Auch an Adressen, die du nie angelegt hast. Einschalten kannst du das bei deinem Mail-Anbieter." },
 
+  "privacyNote": { "message": "Beim Klick liest Chamalias die Adresse der Website. Alles bleibt auf deinem Gerät." },
   "pinSaved": { "message": "Domain gespeichert" },
   "pinTitle": { "message": "Fast fertig" },
   "pinText": { "message": "Pinne Chamalias noch an: erst auf das Puzzleteil klicken, dann auf die Nadel." },

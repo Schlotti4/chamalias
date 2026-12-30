@@ -11,12 +11,13 @@ h1 { font-size: 44px; line-height: 52px; letter-spacing: -.01em; }
 .intro p { font-size: 18px; line-height: 26px; }
 .chip { display: flex; align-items: center; gap: 8px; height: 32px; margin-bottom: 4px; padding: 0 14px 0 10px; border-radius: 16px; background: var(--success-container); color: var(--on-success-container); font-weight: 500; }
 
-form { display: flex; flex-direction: column; gap: 10px; }
-.below { position: relative; display: flex; justify-content: center; }
+form { position: relative; display: flex; flex-direction: column; gap: 10px; }
+.privacy { margin: -6px 0 0; color: var(--text-soft); text-wrap: balance; }
+.below { display: flex; justify-content: center; }
 .help {
   position: absolute;
   z-index: 6;
-  top: 32px;
+  top: calc(100% + 8px);
   left: 50%;
   width: 320px;
   margin-left: -160px;
