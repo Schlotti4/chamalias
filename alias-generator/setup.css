@@ -12,7 +12,7 @@ h1 { font-size: 44px; line-height: 52px; letter-spacing: -.01em; }
 .chip { display: flex; align-items: center; gap: 8px; height: 32px; margin-bottom: 4px; padding: 0 14px 0 10px; border-radius: 16px; background: var(--success-container); color: var(--on-success-container); font-weight: 500; }
 
 form { position: relative; display: flex; flex-direction: column; gap: 10px; }
-.privacy { margin: -6px 0 0; color: var(--text-soft); text-wrap: balance; }
+.privacy { margin-top: -16px; color: var(--text-soft); font-size: 12px; line-height: 16px; text-wrap: balance; }
 .below { display: flex; justify-content: center; }
 .help {
   position: absolute;
