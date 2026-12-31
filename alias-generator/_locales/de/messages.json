@@ -15,6 +15,7 @@
   "catchAllNote": { "message": "Voraussetzung ist ein aktiver Catch-all." },
   "catchAllLink": { "message": "Mehr erfahren" },
   "catchAllHelp": { "message": "Damit landet alles, was an deine Domain geht, in deinem Postfach. Auch an Adressen, die du nie angelegt hast. Einschalten kannst du das bei deinem Mail-Anbieter." },
+  "catchAllGuide": { "message": "Schritt für Schritt einrichten" },
 
   "privacyNote": { "message": "Beim Klick liest Chamalias die Adresse der Website. Alles bleibt auf deinem Gerät." },
   "pinSaved": { "message": "Domain gespeichert" },

@@ -34,6 +34,8 @@ form { position: relative; display: flex; flex-direction: column; gap: 10px; }
   text-align: left;
   animation: open .3s cubic-bezier(.05, .7, .1, 1);
 }
+.help .link { display: inline-block; margin-top: 10px; text-decoration: none; }
+.help .link:hover { text-decoration: underline; }
 @keyframes open { from { transform: scale(.9) translateY(-8px); opacity: 0; } }
 
 .i18 { width: 18px; height: 18px; }

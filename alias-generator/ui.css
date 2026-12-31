@@ -75,7 +75,7 @@ svg { display: block; flex: none; fill: currentColor; }
 .button.text { padding: 0 12px; background: none; color: var(--primary); }
 .link { padding: 0; border: 0; border-radius: 4px; background: none; color: var(--primary); font-weight: 500; cursor: pointer; }
 .link:hover { text-decoration: underline; text-underline-offset: 3px; }
-button:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+:is(button, a):focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 
 .domain-field {
   display: flex;

@@ -5,7 +5,7 @@ Chrome-Erweiterung, die für jede Website eine eigene E-Mail-Adresse erzeugt.
 - Ein Klick auf das Icon kopiert eine neue Adresse für die aktuelle Website, zum Beispiel `buchladen-k7m2x@deine-domain.de`.
 - Ein Rechtsklick in ein Textfeld und „Alias einfügen“ fügt sie direkt ein.
 
-Voraussetzung ist eine eigene Domain mit aktivem Catch-all. Damit landen alle Mails an diese Domain in einem Postfach, auch an Adressen, die nie angelegt wurden. Einschalten lässt sich das beim Mail-Anbieter.
+Voraussetzung ist eine eigene Domain mit aktivem Catch-all. Damit landen alle Mails an diese Domain in einem Postfach, auch an Adressen, die nie angelegt wurden. Einschalten lässt sich das beim Mail-Anbieter, [hier Schritt für Schritt](https://chamalias.schloti.com/catch-all).
 
 Die Erweiterung arbeitet lokal im Browser, ohne Konto und ohne Tracking. Gespeichert wird nur die eigene Domain. Erzeugte Adressen speichert sie nicht.
 

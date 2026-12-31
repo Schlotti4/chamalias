@@ -11,6 +11,7 @@ document.title = message("tooltipSetup");
 input.placeholder = message("domainPlaceholder");
 input.setAttribute("aria-label", message("domainLabel"));
 $("example").textContent = example;
+$("guide-link").href = `https://chamalias.schloti.com/${message("language")}/catch-all`;
 $("paste-key").textContent = navigator.platform.startsWith("Mac") ? "⌘" : message("guidePaste");
 
 // Die Anleitung zeigt schon beim Tippen die eigene Domain

@@ -154,6 +154,7 @@ test("Einrichtung: Hilfe und Fehleingabe", async () => {
   const page = await attachTo("setup.html");
   await page.eval(`document.getElementById("help-button").click()`);
   assert.equal(await visible(page, "help"), true);
+  assert.equal(await page.eval(`document.getElementById("guide-link").href`), "https://chamalias.schloti.com/de/catch-all");
   assert.equal(await page.eval(`document.getElementById("privacy").innerText`), "Beim Klick liest Chamalias die Adresse der Website. Alles bleibt auf deinem Gerät.");
   await type(page, "keine domain");
   await enter(page);
