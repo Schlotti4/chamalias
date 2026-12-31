@@ -1,4 +1,4 @@
-// Start im Ordner Chrome-Extension: node --test
+// Start im Hauptordner: node --test
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createAlias, normalizeDomain, siteName } from "../alias-generator/alias.js";

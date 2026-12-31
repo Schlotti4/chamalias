@@ -2,8 +2,10 @@
 /*
 !/.gitignore
 !/README.md
+!/README.de.md
 !/LICENSE
 !/alias-generator/
+!/docs/
 !/tests/
 !/tools/
 

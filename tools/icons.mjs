@@ -1,15 +1,19 @@
-// Zeichnet alle Icons als PNG. Start im Ordner Chrome-Extension: node tools/icons.mjs [147|152|161|163]
+// Zeichnet alle Icons als PNG. Start im Hauptordner: node tools/icons.mjs [Farbe] [Zielordner]
+// Farben: indigo-koralle (Standard), indigo-holz, smaragd, moos
 import { mkdirSync, writeFileSync } from "node:fs";
 import { startChrome } from "./chrome.mjs";
 
 // Tier, Ast, Pupille
 const COLORS = {
-  147: ["#4666ff", "#ff8f70", "#00105c"], // Indigo, Ast koralle
-  152: ["#4a6cff", "#b98658", "#00105c"], // Indigo, Ast Holz
-  161: ["#119c62", "#c98a4b", "#00291a"], // Smaragd, Ast Karamell
-  163: ["#75902b", "#c98a4b", "#1f2a00"], // Moosgrün, Ast Karamell
+  "indigo-koralle": ["#4666ff", "#ff8f70", "#00105c"], // Indigo, Ast koralle
+  "indigo-holz": ["#4a6cff", "#b98658", "#00105c"], // Indigo, Ast Holz
+  smaragd: ["#119c62", "#c98a4b", "#00291a"], // Smaragd, Ast Karamell
+  moos: ["#75902b", "#c98a4b", "#1f2a00"], // Moosgrün, Ast Karamell
 };
-const [animal, branch, pupil] = COLORS[process.argv[2] ?? 147];
+// Statt des Namens geht auch eine Kurznummer
+const NUMBERS = { 147: "indigo-koralle", 152: "indigo-holz", 161: "smaragd", 163: "moos" };
+const color = process.argv[2] ?? "indigo-koralle";
+const [animal, branch, pupil] = COLORS[NUMBERS[color] ?? color];
 const line = (d, color, width) =>
   `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const svg = (size, content, box = "0 0 96 96") =>

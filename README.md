@@ -1,44 +1,71 @@
+<img src="docs/header.png" alt="Chamalias: five colorful chameleons, four of them in disguise, next to the name" width="100%">
+
 # Chamalias
 
-Chrome-Erweiterung, die für jede Website eine eigene E-Mail-Adresse erzeugt.
+English · [Deutsch](README.de.md)
 
-- Ein Klick auf das Icon kopiert eine neue Adresse für die aktuelle Website, zum Beispiel `buchladen-k7m2x@deine-domain.de`.
-- Ein Rechtsklick in ein Textfeld und „Alias einfügen“ fügt sie direkt ein.
+Chamalias is a Chrome extension that gives you a separate email address for every website, on your own domain.
 
-Voraussetzung ist eine eigene Domain mit aktivem Catch-all. Damit landen alle Mails an diese Domain in einem Postfach, auch an Adressen, die nie angelegt wurden. Einschalten lässt sich das beim Mail-Anbieter, [hier Schritt für Schritt](https://chamalias.schloti.com/catch-all).
+**[Get Chamalias from the Chrome Web Store](https://chromewebstore.google.com/detail/pkiidigpnhpbmhdoimmmglidfeagahfo)** · [Website](https://chamalias.schloti.com/en)
 
-Die Erweiterung arbeitet lokal im Browser, ohne Konto und ohne Tracking. Gespeichert wird nur die eigene Domain. Erzeugte Adressen speichert sie nicht.
+## Why
 
-## Installieren
+- **One click:** The address is on your clipboard, for example `bookshop-k7m2x@your-domain.com`.
+- **You see where mail comes from:** If strangers write to the address you gave the bookshop, you know where they got it.
+- **One address can go, the rest stay:** If an address gets too much spam, you can block just that one with your email provider.
 
-Benötigt Chrome ab Version 127.
+<img src="docs/screenshot-en.png" alt="Step 1: Click the icon. Step 2: Paste the address into the email field." width="640">
 
-1. Dieses Repository herunterladen.
-2. In Chrome `chrome://extensions` öffnen.
-3. Oben rechts den Entwicklermodus einschalten.
-4. „Entpackte Erweiterung laden“ anklicken und den Ordner `alias-generator` auswählen.
+## What you need
 
-## Berechtigungen
+- your own domain
+- an active catch-all with your email provider. It delivers everything sent to your domain to your inbox, even to addresses you never created. [This guide shows you how to set it up.](https://chamalias.schloti.com/en/catch-all)
+- Chrome 127 or newer
 
-| Berechtigung | Wofür |
+## Installation
+
+1. Open Chamalias in the [Chrome Web Store](https://chromewebstore.google.com/detail/pkiidigpnhpbmhdoimmmglidfeagahfo) and add it to Chrome.
+2. A setup page opens. Enter your domain and click "Save".
+3. If Chamalias asks you to pin it, click the puzzle piece in Chrome, then the pin next to Chamalias.
+4. Go to any website and click the Chamalias icon. It briefly shows a green check mark.
+5. Paste the address into the email field. Done.
+
+You can also right-click a text field and choose "Insert alias". To change your domain, right-click the icon and choose "Change domain".
+
+## Privacy
+
+Chamalias works offline on your device. You need no account, and the extension contains no tracking. It stores only your domain, not the addresses you create.
+
+<details>
+<summary>What the permissions are for</summary>
+
+| Permission | What it is for |
 | --- | --- |
-| `activeTab` | Adresse der aktuellen Website lesen, wenn das Icon oder der Menüeintrag angeklickt wird |
-| `clipboardWrite` | Adresse in die Zwischenablage kopieren |
-| `contextMenus` | Einträge „Alias einfügen“ und „Domain ändern“ im Rechtsklick-Menü |
-| `offscreen` | Unsichtbare Hilfsseite zum Kopieren, weil der Service Worker keinen Zugriff auf die Zwischenablage hat |
-| `scripting` | Adresse in das angeklickte Textfeld einfügen |
-| `storage` | Eigene Domain lokal speichern |
+| `activeTab` | Reads the address of the current website when you click the icon or the menu entry |
+| `clipboardWrite` | Copies the new address to your clipboard |
+| `contextMenus` | Adds "Insert alias" and "Change domain" to the right-click menu |
+| `offscreen` | Opens an invisible helper page for copying, because the background script cannot access the clipboard |
+| `scripting` | Inserts the address into the text field you clicked |
+| `storage` | Stores your domain in your browser |
 
-## Tests
+</details>
 
-Benötigt Node.js und Google Chrome auf macOS. Im Hauptordner starten:
+## Questions and bugs
 
-```
-node --test
-```
+Please open an [issue on GitHub](https://github.com/Schlotti4/chamalias/issues).
 
-## Lizenz
+<details>
+<summary>For developers</summary>
 
-Der Code steht unter der [MIT-Lizenz](LICENSE).
+- **Run it:** Open `chrome://extensions`, turn on developer mode, click "Load unpacked" and select the folder `alias-generator`. There is no build step and there are no dependencies.
+- **Test it:** Run `node --test` in the main folder. This needs macOS and an installed Google Chrome, and is verified with Node 26.
+- **Redraw the icons:** Run `node tools/icons.mjs`.
 
-Ausgenommen ist die mitgelieferte Schriftart Google Sans. Sie steht unter der SIL Open Font License, siehe [`alias-generator/fonts/OFL.txt`](alias-generator/fonts/OFL.txt).
+</details>
+
+## License
+
+The code is available under the [MIT License](LICENSE), with two exceptions:
+
+- The font Google Sans is under the [SIL Open Font License](alias-generator/fonts/OFL.txt).
+- Some symbols in `setup.html` come from Google Material Icons and are under the [Apache License 2.0](alias-generator/icons/LICENSE-material-icons.txt).

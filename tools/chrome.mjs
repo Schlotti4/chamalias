@@ -4,10 +4,11 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+// Liegt Chrome woanders, den Pfad in der Umgebungsvariable CHROME angeben
+const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
 export async function startChrome(args = []) {
-  const profile = mkdtempSync(join(tmpdir(), "mail-alias-chrome-"));
+  const profile = mkdtempSync(join(tmpdir(), "chamalias-chrome-"));
   const process_ = spawn(
     CHROME,
     ["--headless=new", "--remote-debugging-pipe", "--enable-unsafe-extension-debugging", "--no-first-run",
