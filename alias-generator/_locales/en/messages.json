@@ -12,10 +12,8 @@
 
   "setupTitle": { "message": "Enter your domain" },
   "setupText": { "message": "Chamalias uses it to create a separate address for every website." },
-  "catchAllNote": { "message": "Requires an active catch-all." },
-  "catchAllLink": { "message": "Learn more" },
-  "catchAllHelp": { "message": "It delivers everything sent to your domain to your inbox. Even to addresses you never created. You can turn it on with your email provider." },
-  "catchAllGuide": { "message": "Set it up step by step" },
+  "catchAllNote": { "message": "To receive everything, you need an active catch-all." },
+  "catchAllGuide": { "message": "Guide" },
 
   "privacyNote": { "message": "When you click, Chamalias reads the website's address. Everything stays on your device." },
   "pinSaved": { "message": "Domain saved" },

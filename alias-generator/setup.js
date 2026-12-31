@@ -24,12 +24,6 @@ function showError(visible) {
   $("note").hidden = visible;
   input.parentElement.classList.toggle("invalid", visible);
   input.setAttribute("aria-invalid", visible);
-  if (visible) showHelp(false);
-}
-
-function showHelp(visible) {
-  $("help").hidden = !visible;
-  $("help-button").setAttribute("aria-expanded", visible);
 }
 
 function showStep(name) {
@@ -64,7 +58,6 @@ input.addEventListener("input", () => {
   showError(false);
   showExample();
 });
-$("help-button").addEventListener("click", () => showHelp($("help").hidden));
 $("form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const domain = normalizeDomain(input.value);

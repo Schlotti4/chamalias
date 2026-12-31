@@ -150,10 +150,10 @@ test("Installation öffnet die Einrichtung", async () => {
   assert.equal(await page.eval(`document.getElementById("guide-alias").textContent`), "buchladen-k7m2x@deine-domain.de");
 });
 
-test("Einrichtung: Hilfe und Fehleingabe", async () => {
+test("Einrichtung: Link zur Anleitung und Fehleingabe", async () => {
   const page = await attachTo("setup.html");
-  await page.eval(`document.getElementById("help-button").click()`);
-  assert.equal(await visible(page, "help"), true);
+  assert.equal(await visible(page, "note"), true);
+  assert.equal(await page.eval(`document.getElementById("guide-link").innerText.trim()`), "Anleitung");
   assert.equal(await page.eval(`document.getElementById("guide-link").href`), "https://chamalias.schloti.com/de/catch-all");
   assert.equal(await page.eval(`document.getElementById("privacy").innerText`), "Beim Klick liest Chamalias die Adresse der Website. Alles bleibt auf deinem Gerät.");
   await type(page, "keine domain");
@@ -161,7 +161,6 @@ test("Einrichtung: Hilfe und Fehleingabe", async () => {
   assert.equal(await visible(page, "error"), true);
   assert.equal(await visible(page, "note"), false);
   assert.equal(await visible(page, "privacy"), true, "Datenschutz-Hinweis bleibt auch bei einem Fehler");
-  assert.equal(await visible(page, "help"), false);
   assert.equal(await page.eval("document.activeElement.id"), "domain");
   assert.equal(await worker.eval("chrome.storage.local.get().then((all) => Object.keys(all).length)"), 0);
   await type(page, "https://Example.de/");

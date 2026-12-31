@@ -6,7 +6,7 @@ header:hover { --blink: blink .42s ease-in-out; }
 main { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; min-height: 100vh; padding: 40px 24px; text-align: center; }
 @media (max-width: 900px), (max-height: 700px) { main { padding-top: 88px; } }
 section { display: flex; flex-direction: column; align-items: center; gap: 28px; width: 100%; max-width: 640px; }
-#step-domain { align-items: stretch; gap: 32px; }
+#step-domain { align-items: stretch; gap: 28px; }
 #step-pin, #step-ready { animation: enter .4s cubic-bezier(.27, 1.06, .18, 1); }
 
 .intro { display: flex; flex-direction: column; align-items: center; gap: 8px; align-self: stretch; }
@@ -16,27 +16,18 @@ h1 { font-size: 44px; line-height: 52px; letter-spacing: -.01em; }
 .actions { display: flex; align-items: center; gap: 8px; }
 .chip { display: flex; align-items: center; gap: 8px; height: 32px; margin-bottom: 4px; padding: 0 14px 0 10px; border-radius: 16px; background: var(--success-container); color: var(--on-success-container); font-weight: 500; }
 
-form { position: relative; display: flex; flex-direction: column; gap: 10px; }
+form { display: flex; flex-direction: column; }
 .privacy { margin-top: -16px; color: var(--text-soft); font-size: 12px; line-height: 16px; text-wrap: balance; }
-.below { display: flex; justify-content: center; }
-.help {
-  position: absolute;
-  z-index: 6;
-  top: calc(100% + 8px);
-  left: 50%;
-  width: 320px;
-  margin-left: -160px;
-  padding: 16px 20px;
-  border-radius: 16px;
-  background: var(--surface);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, .24), 0 6px 20px 2px rgba(0, 0, 0, .14);
-  color: var(--text-soft);
-  text-align: left;
-  animation: open .3s cubic-bezier(.05, .7, .1, 1);
-}
-.help .link { display: inline-block; margin-top: 10px; text-decoration: none; }
-.help .link:hover { text-decoration: underline; }
-@keyframes open { from { transform: scale(.9) translateY(-8px); opacity: 0; } }
+/* Hinweis auf den Catch-all: schaut unter dem Domainfeld hervor */
+form .domain-field { position: relative; z-index: 1; background: var(--surface); }
+.below { margin-top: -36px; padding: 44px 32px 8px; border-radius: 0 0 32px 32px; background: var(--primary-container); color: var(--on-primary-container); text-align: left; transition: background .2s; }
+.below .line { min-height: 24px; color: inherit; }
+#note { justify-content: space-between; gap: 16px; }
+.below .link { display: flex; align-items: center; gap: 6px; flex: none; text-decoration: none; }
+.below .link:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.below .link svg { transition: transform .2s; }
+.below .link:hover svg { transform: translateX(3px); }
+.invalid + .below { background: var(--error-container); color: var(--on-error-container); }
 
 .i18 { width: 18px; height: 18px; }
 .i20 { width: 20px; height: 20px; }

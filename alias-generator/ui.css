@@ -21,6 +21,8 @@
   --success-container: #c4eed0;
   --on-success-container: #072711;
   --error: #b3261e;
+  --error-container: #f9dedc;
+  --on-error-container: #410e0b;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -38,6 +40,8 @@
     --success-container: #0f5223;
     --on-success-container: #c4eed0;
     --error: #f2b8b5;
+    --error-container: #601410;
+    --on-error-container: #f9dedc;
   }
 }
 
