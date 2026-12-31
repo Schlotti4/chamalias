@@ -4,7 +4,6 @@ import { message, translatePage } from "./i18n.js";
 const $ = (id) => document.getElementById(id);
 const input = $("domain");
 let pinTimer;
-let typingTimer;
 const example = `${message("exampleSite")}-k7m2x@`;
 
 translatePage();
@@ -63,14 +62,10 @@ async function waitForPin() {
 input.addEventListener("input", () => {
   showError(false);
   showExample();
-  // Nach einer kurzen Tipppause gleich melden, wenn die Domain so nicht stimmt
-  clearTimeout(typingTimer);
-  typingTimer = setTimeout(() => showError(input.value.trim() !== "" && !normalizeDomain(input.value)), 800);
 });
 $("help-button").addEventListener("click", () => showHelp($("help").hidden));
 $("form").addEventListener("submit", async (event) => {
   event.preventDefault();
-  clearTimeout(typingTimer);
   const domain = normalizeDomain(input.value);
   if (!domain) {
     showError(true);

@@ -168,13 +168,14 @@ test("Einrichtung: Hilfe und Fehleingabe", async () => {
   assert.equal(await page.eval(`document.getElementById("guide-alias").textContent`), "buchladen-k7m2x@example.de");
 });
 
-test("Einrichtung: Fehler erscheint schon beim Tippen", async () => {
+test("Einrichtung: Fehler erscheint erst beim Speichern", async () => {
   const page = await attachTo("setup.html");
   await type(page, "ä");
-  assert.equal(await visible(page, "error"), false, "nicht mitten im Tippen");
-  await until(() => visible(page, "error"), "Fehler nach der Tipppause");
+  await wait(1200);
+  assert.equal(await visible(page, "error"), false);
+  await enter(page);
+  assert.equal(await visible(page, "error"), true);
   await type(page, "example.de");
-  await wait(1000);
   assert.equal(await visible(page, "error"), false);
 });
 
